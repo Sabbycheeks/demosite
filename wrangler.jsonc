@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "demosite",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for unknown routes (e.g. /privacy on refresh).
+    // Replaces the `/* /index.html 200` rule Cloudflare rejects as an infinite loop.
+    "not_found_handling": "single-page-application"
+  }
+}

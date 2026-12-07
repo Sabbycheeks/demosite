@@ -29,7 +29,8 @@ npm run preview
 
 This is a static Vite site. The build output is the `dist` folder.
 
-- **Netlify:** New site from the repo. Build command `npm run build`. Publish directory `dist`. `public/_redirects` sends unknown paths to `index.html` so `/privacy` works on refresh.
+- **Netlify:** New site from the repo. Build command `npm run build`. Publish directory `dist`. `netlify.toml` sends unknown paths to `index.html` so `/privacy` works on refresh.
+- **Cloudflare Workers:** Build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` serves `dist` and uses `not_found_handling: "single-page-application"` for the `/privacy` fallback (Cloudflare rejects a `/* /index.html 200` rule in `_redirects`).
 - **Vercel:** Import the repo and use the Vite preset (build `npm run build`, output `dist`). `vercel.json` rewrites routes to `index.html`.
 - **GitHub Pages:** Run `npm run build` and publish `dist`. The build copies `index.html` to `404.html` so project-page refreshes on `/privacy` still load the app. If the site is not served from the domain root, set Vite `base` to the repository path before building.
 
